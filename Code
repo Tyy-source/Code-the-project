@@ -1,0 +1,69 @@
+# -------------------------------------------------------------
+# Student: Ty'Raien Raines
+# Project: Student Health Monitoring System
+# Date: June 28, 2026
+# Description:
+# This program collects student health information,
+# calculates BMI, and provides recommendations to
+# help schools improve student health through healthier
+# meals and increased physical activity.
+# -------------------------------------------------------------
+
+# Function to calculate BMI
+def calculate_bmi(weight, height):
+    return weight / (height ** 2)
+
+
+# Function to display health recommendations
+def health_recommendation(bmi):
+    if bmi >= 30:
+        print("\nHealth Status: High Risk")
+        print("Recommendation:")
+        print("- Increase physical activity.")
+        print("- Offer healthier school meals.")
+        print("- Recommend participation in PE or Health class.")
+    elif bmi >= 25:
+        print("\nHealth Status: Overweight")
+        print("Recommendation:")
+        print("- Exercise more frequently.")
+        print("- Reduce sugary foods and drinks.")
+        print("- Monitor health each month.")
+    else:
+        print("\nHealth Status: Healthy")
+        print("Recommendation:")
+        print("- Continue healthy eating habits.")
+        print("- Stay physically active.")
+
+
+# Main program loop
+while True:
+
+    print("\n====== Student Health Monitoring System ======")
+
+    # Collect student information
+    student_name = input("Enter student's name: ")
+
+    weight = float(input("Enter weight (kg): "))
+    height = float(input("Enter height (meters): "))
+
+    sickness = input("Does the student have any illnesses? (yes/no): ")
+
+    # Calculate BMI
+    bmi = calculate_bmi(weight, height)
+
+    # Display student information
+    print("\n------ Student Report ------")
+    print("Name:", student_name)
+    print("BMI:", round(bmi, 2))
+    print("Health Issues:", sickness)
+
+    # Make health decision
+    health_recommendation(bmi)
+
+    # Ask if another student should be entered
+    again = input("\nWould you like to enter another student? (yes/no): ")
+
+    if again.lower() != "yes":
+        break
+
+print("\nProgram Complete. Thank you for using the Student Health Monitoring System!")
